@@ -8,6 +8,20 @@ A Business Intelligence project built with **Amazon Quick** (Amazon QuickSight) 
 >
 > **Start here:** [Executive report (PDF)](docs/executive_report.pdf) · [Dashboard, all 3 sheets (PDF)](docs/dashboard_all_sheets.pdf) · [Q Exploration Log](docs/q_exploration_log.md)
 
+
+## Rubric evidence (quick links for reviewers)
+
+| Rubric item | Where to find it |
+|---|---|
+| All four datasets (three source + one unified) saved to SPICE | [`02_data_prep/14_all_four_datasets_in_spice_including_unified.png`](screenshots/02_data_prep/14_all_four_datasets_in_spice_including_unified.png), [`15_ingestion_type_spice_all_four_datasets.png`](screenshots/02_data_prep/15_ingestion_type_spice_all_four_datasets.png), [`13_unified_spice_import.png`](screenshots/02_data_prep/13_unified_spice_import.png) (65,448 rows imported to SPICE) |
+| Data type corrections, calculated fields, join diagram and configuration, anchor table and join type | [`screenshots/02_data_prep/`](screenshots/02_data_prep/) and the *Join design* section below |
+| Verification log (6+ entries, all three datasets) | [`docs/verification_log.md`](docs/verification_log.md), [`screenshots/01_verification/`](screenshots/01_verification/) |
+| Dashboard: 3 sheets, KPIs, filters, filter action, navigation action, PDF | [`screenshots/03_dashboard/`](screenshots/03_dashboard/), [`docs/dashboard_all_sheets.pdf`](docs/dashboard_all_sheets.pdf) |
+| **Topic setup** | [`screenshots/05_topic_setup/`](screenshots/05_topic_setup/): 11 step-by-step screenshots (create, datasets, custom instructions, relationships, publish, chat scoped to the Topic) |
+| Baseline and post-Topic answers (same 3 questions) | [`screenshots/04_quick_chat_topic/`](screenshots/04_quick_chat_topic/) files 01–03 (before) and 07–09, 12 (after) |
+| Q Exploration Log (5 entries, incl. cross-dataset) | [`docs/q_exploration_log.md`](docs/q_exploration_log.md) |
+| Annotations, executive summary, executive report | [`screenshots/03_dashboard/`](screenshots/03_dashboard/), [`docs/dashboard_executive_summary.md`](docs/dashboard_executive_summary.md), [`docs/executive_report.pdf`](docs/executive_report.pdf) |
+
 ---
 
 ## The business problem
@@ -38,7 +52,7 @@ The VP of Revenue, Sarah Chen, asked for one interactive dashboard that connects
 | CRM Deals | 499 | 21 | 20 source columns + `days_to_close` |
 | Marketing Campaigns | 2,240 | 21 | 20 source columns + `campaign_roi` |
 | Support Tickets | 3,000 | 21 | 20 source columns + `resolution_days` |
-| **NovaTech Unified (Nadir)** | **65,448** | **63** | All three sources joined on `account_id` |
+| **NovaTech Unified (Nadir)** | **65,448** | **63** | All three sources joined on `account_id`; saved to **SPICE** (see screenshots 13–15) |
 
 **Data type corrections:** Date fields were converted from text to Date/Datetime (including the timestamp format `yyyy-MM-dd HH:mm:ss` for ticket resolution), and money and count fields were converted to Decimal or Integer. `deal_value`, `campaign_spend`, and `revenue_attributed` were set to Decimal so cents are not lost.
 
@@ -74,6 +88,8 @@ The VP of Revenue, Sarah Chen, asked for one interactive dashboard that connects
 **Annotations (5):** each states a number, what it means and an action. Examples: all six campaigns lose money (ROI −90.9%), so pause NovaEdge Awareness; 47% of lost deals are "No Decision" or "Poor Fit", so add a product-fit check; YieldMax files 334 tickets and holds $40,722, so assign a customer success owner.
 
 ## Quick Chat Topic
+
+**Setup screenshots:** [`screenshots/05_topic_setup/`](screenshots/05_topic_setup/).
 
 Topic **NovaTech Revenue Intelligence (Nadir)** contains the three source datasets, with relationships on `account_id` (support → CRM, marketing → CRM) and custom instructions that act as a business glossary: what *conversion*, *deal size*, *win rate*, *ROI* and *resolution time* mean, units (USD), and a rule to aggregate per account before combining datasets.
 

@@ -29,10 +29,12 @@ Quick Chat answers used in the [verification log](../docs/verification_log.md).
 | `07b_sup_resolved_date_format.png` | Timestamp format `yyyy-MM-dd HH:mm:ss` for `ticket_resolved_date` |
 | `08_sup_calc_resolution_days.png` | `resolution_days` calculated field |
 | `09_sup_spice_import.png` | Support in SPICE: 3,000 rows, 21 columns |
-| `10_my_datasets_list.png` | All datasets in SPICE |
+| `10_my_datasets_list.png` | The three source datasets in SPICE (taken before the unified dataset was built; see 13–15 for all four) |
 | `11_join1_config_support_marketing.png` | Join 1: Support left join Marketing on `account_id` |
 | `12_join2_config_crm.png` | Join diagram and Join 2: left join CRM on `account_id` |
-| `13_unified_spice_import.png` | Unified dataset in SPICE: 65,448 rows, 63 columns |
+| `13_unified_spice_import.png` | **Unified dataset in SPICE**: SPICE badge, "65448 rows imported (100% success)", 63 columns, sources = the 3 source datasets |
+| `14_all_four_datasets_in_spice_including_unified.png` | **All four datasets saved to SPICE**: NovaTech Unified (Nadir) plus the 3 source datasets, each with the SPICE badge |
+| `15_ingestion_type_spice_all_four_datasets.png` | Second view of the same four datasets showing "Ingestion type: SPICE" for each, including NovaTech Unified (Nadir) |
 
 ## 03_dashboard
 
@@ -56,12 +58,30 @@ Published dashboard: **NovaTech Revenue Intelligence Dashboard (Nadir)**. Each f
 | `01_baseline_q1_channel_conversion.png` | Baseline (no Topic): highest-converting channel |
 | `02_baseline_q2_deal_size_by_company_size.png` | Baseline: average deal size by company size (includes $0 Lost deals, unsure of units) |
 | `03_baseline_q3_resolution_critical_vs_low.png` | Baseline: resolution time, critical vs. low |
-| `04_topic_published_datasets.png` | Topic published with the 3 datasets |
-| `05_topic_custom_instructions.png` | Topic custom instructions (business glossary) |
-| `06_topic_relationships.png` | Topic relationships on `account_id` |
+| *(Topic setup screenshots moved to `05_topic_setup/`, below)* | |
 | `07_after_topic_q1_channel_conversion.png` | After the Topic: Q1 uses the glossary definition |
 | `08_after_topic_q2_deal_size_by_company_size.png` | After the Topic: Q2 uses Won deals |
 | `09_after_topic_q3_resolution_critical_vs_low.png` | After Topic v2: Q3 counted whole days (regression) |
 | `10_qlog_q4_cross_dataset_top10_accounts.png` | Q log #4, cross-dataset: top 10 accounts by tickets with won revenue |
 | `11_qlog_q5_campaigns_spent_more_than_earned.png` | Q log #5: campaigns that spent more than they earned |
 | `12_after_topic_fix_q3_resolution_days.png` | After Topic v3 (definition fixed to `resolution_days`): Q3 matches the dashboard |
+
+## 05_topic_setup
+
+Step-by-step setup of the Quick Topic **NovaTech Revenue Intelligence (Nadir)**, in the order it was done.
+
+| File | Shows |
+|---|---|
+| `01_create_topic_name_and_description.png` | Create topic: name and description (row grain, `account_id` link, money in USD) |
+| `02_select_three_source_datasets.png` | The 3 source datasets selected (support, marketing, CRM) |
+| `03_topic_created_with_3_datasets.png` | Topic created (version 1) with Datasets (3), Relationships, Custom instructions tabs |
+| `04_custom_instructions_glossary_entered.png` | Custom instructions: business glossary typed in (conversion, ROI, deal size, win rate, company size, resolution time, priority values, join rule, data quality notes) |
+| `05_custom_instructions_saved.png` | Custom instructions saved (version 2 draft) |
+| `06_relationship_support_to_crm_on_account_id.png` | Relationship 1: support tickets ↔ CRM deals on `account_id = account_id` |
+| `07_relationship_marketing_to_crm_on_account_id.png` | Relationship 2: marketing campaigns ↔ CRM deals on `account_id = account_id` |
+| `08_relationships_saved.png` | Both relationships saved |
+| `09_publish_topic_dialog.png` | Publishing the Topic |
+| `10_topic_published_and_active.png` | "Published and ready to use": version 2 active |
+| `11_chat_scoped_to_topic.png` | Quick Chat opened with the Topic attached; the post-Topic questions were asked here |
+
+After the post-Topic test, the resolution-time line in the instructions was changed to point at the `resolution_days` field and republished as version 3. The result is in `04_quick_chat_topic/12_after_topic_fix_q3_resolution_days.png`.
