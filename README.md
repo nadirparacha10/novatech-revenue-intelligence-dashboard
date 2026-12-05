@@ -110,3 +110,7 @@ All six verification questions matched the Data Dictionary.
 ## Tools
 
 Amazon Quick (QuickSight), SPICE, Quick Chat, Quick data preparation (no-code joins and calculated fields)
+
+## Acknowledgments
+
+Built in Amazon Quick using the Udacity starter data. I used an AI assistant (Claude) to help with data profiling scripts, building steps in Quick, documentation, and drafting the report. I directed the work and reviewed every figure against the source data.
