@@ -25,7 +25,8 @@ Quick Chat answers used in the [verification log](../docs/verification_log.md).
 | `04_mkt_data_type_changes.png` | Marketing data type corrections |
 | `05_mkt_calc_campaign_roi.png` | `campaign_roi` calculated field |
 | `06_mkt_spice_import.png` | Marketing in SPICE: 2,240 rows, 21 columns |
-| `07_sup_data_type_changes.png` | Support data type corrections, including the timestamp format |
+| `07_sup_data_type_changes.png` | Support data type corrections |
+| `07b_sup_resolved_date_format.png` | Timestamp format `yyyy-MM-dd HH:mm:ss` for `ticket_resolved_date` |
 | `08_sup_calc_resolution_days.png` | `resolution_days` calculated field |
 | `09_sup_spice_import.png` | Support in SPICE: 3,000 rows, 21 columns |
 | `10_my_datasets_list.png` | All datasets in SPICE |
