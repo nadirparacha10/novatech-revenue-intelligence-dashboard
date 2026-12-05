@@ -4,7 +4,9 @@ A Business Intelligence project built with **Amazon Quick** (Amazon QuickSight) 
 
 **Author:** Nadir Paracha
 
-> **Status:** Data preparation is complete. The dashboard, Quick Chat Topic, and executive report are in progress, and this README will be updated as each part is finished.
+> **Status:** Complete. Published dashboard (3 sheets), Quick Chat Topic with before/after comparison, Q Exploration Log, and executive report.
+>
+> **Start here:** [Executive report (PDF)](docs/executive_report.pdf) · [Dashboard, all 3 sheets (PDF)](docs/dashboard_all_sheets.pdf) · [Q Exploration Log](docs/q_exploration_log.md)
 
 ---
 
@@ -25,9 +27,9 @@ The VP of Revenue, Sarah Chen, asked for one interactive dashboard that connects
 1. **Verify the data.** Queried each dataset in Quick Chat and compared the answers with the Data Dictionary.
 2. **Prepare the data.** Uploaded the three CSV files to SPICE, corrected data types, and added calculated fields with business logic.
 3. **Unify the data.** Joined all three sources on `account_id` into one account-level dataset.
-4. **Build the dashboard.** Three sheets: Marketing Funnel, Sales Pipeline, and Customer Health. *(in progress)*
-5. **Enable natural-language questions.** Configured a Quick Chat Topic and measured how it changed answer quality. *(in progress)*
-6. **Communicate the findings.** Annotated the dashboard and wrote an executive report for the VP of Revenue. *(in progress)*
+4. **Build the dashboard.** Three sheets: Marketing Funnel, Sales Pipeline, and Customer Health.
+5. **Enable natural-language questions.** Configured a Quick Chat Topic and measured how it changed answer quality.
+6. **Communicate the findings.** Annotated the dashboard and wrote an executive report for the VP of Revenue.
 
 ## Data preparation
 
@@ -55,6 +57,34 @@ The VP of Revenue, Sarah Chen, asked for one interactive dashboard that connects
 - **Why:** Anchoring on support keeps all 3,000 tickets, including the 204 tickets from accounts that don't exist in the CRM. Customer health is the view nobody tracks today, so losing tickets would hide risk.
 - **Fan-out:** Each ticket repeats once for every marketing lead and deal on the same account, which is why the unified dataset has 65,448 rows. Visuals built on it use distinct counts (for example, distinct `ticket_id`) so totals aren't inflated.
 
+## Dashboard
+
+**NovaTech Revenue Intelligence Dashboard (Nadir)**, published from the analysis *NovaTech Revenue Intelligence (Nadir)*.
+
+| Sheet | KPI cards | Visuals | Filters |
+|---|---|---|---|
+| Marketing Funnel | Total Leads (2,240), Response Rate (27.19%), Overall Campaign ROI (−90.88%), Total Campaign Spend ($12.36M) | Leads by Channel and Funnel Stage; Response Rate by Channel; Campaign Spend vs. Revenue Attributed; ROI by Campaign | campaign_channel, customer_segment, campaign_name, campaign_date |
+| Sales Pipeline | Closed-Won Revenue ($707,201), Win Rate (63.13%), Avg Won Deal Size ($2,245.08), Avg Days to Close (66.76) | Win Rate by Sales Region; Won Revenue by Product and Company Size; Primary Loss Reasons; Avg Days to Close by Month | sales_region, sales_manager, product_category |
+| Customer Health | Total Support Tickets (3,000), Avg Resolution Time (2.42 days) | Avg Resolution Days by Priority; Tickets by Product Area and Sentiment; **At-Risk Accounts table built on the unified (joined) dataset** | priority, product_area (also applied across datasets) |
+
+**Interactivity:** one click on a bar in *Leads by Channel and Funnel Stage* filters every visual on the Marketing sheet; right-clicking an account in the At-Risk table offers **Go to Sales Pipeline** (navigation action).
+
+**Analysis calculated fields:** `Campaign ROI (Total)`, `Response Rate`, `Win Rate`, `Avg Won Deal Size`, `Unique Tickets`, `Negative Tickets`, and `Account Deal Value` (deal value per account corrected for join fan-out: `sum(deal_value) / (distinct tickets × distinct leads)`).
+
+**Annotations (5):** each states a number, what it means and an action. Examples: all six campaigns lose money (ROI −90.9%), so pause NovaEdge Awareness; 47% of lost deals are "No Decision" or "Poor Fit", so add a product-fit check; YieldMax files 334 tickets and holds $40,722, so assign a customer success owner.
+
+## Quick Chat Topic
+
+Topic **NovaTech Revenue Intelligence (Nadir)** contains the three source datasets, with relationships on `account_id` (support → CRM, marketing → CRM) and custom instructions that act as a business glossary: what *conversion*, *deal size*, *win rate*, *ROI* and *resolution time* mean, units (USD), and a rule to aggregate per account before combining datasets.
+
+| Question | Before the Topic | After the Topic |
+|---|---|---|
+| Highest-converting channel | Right answer (Direct Mail 53%), but had to guess the definition and showed two | Uses the glossary definition (`campaign_response`) and says so |
+| Average deal size by company size | Averaged all deals including $0 Lost deals (Enterprise $1,589); unsure of units | Won deals only (Enterprise $2,515), consistent with the $2,245 KPI |
+| Resolution time, critical vs. low | 2.34 vs. 2.45 days | v2: 1.79 vs. 1.97 (my wording made Q count whole days). v3 fix: 2.34 vs. 2.45, matching the dashboard |
+
+The cross-dataset question (top 10 accounts by tickets with won revenue) matched the dashboard's At-Risk table exactly. See the [Q Exploration Log](docs/q_exploration_log.md).
+
 ## Data quality findings
 
 Found by profiling the source files and confirmed with Quick Chat (details in the [verification log](docs/verification_log.md)):
@@ -70,10 +100,11 @@ All six verification questions matched the Data Dictionary.
 
 | Path | What's in it |
 |---|---|
+| [`docs/executive_report.pdf`](docs/executive_report.pdf) ([source](docs/executive_report.md)) | 2-page executive report for Sarah Chen: data strategy, design, Topic effect, insights and actions |
+| [`docs/dashboard_all_sheets.pdf`](docs/dashboard_all_sheets.pdf) | All 3 dashboard sheets, one per page |
+| [`docs/q_exploration_log.md`](docs/q_exploration_log.md) | 5 Quick Chat questions (including a cross-dataset one) checked against the dashboard |
 | [`docs/verification_log.md`](docs/verification_log.md) | Data verification log: questions, expected answers, Quick Chat answers, and match results |
-| [`screenshots/`](screenshots/) | Screenshots of each step, organized by phase |
-
-*Coming next: the Q Exploration Log, the dashboard PDF export, the before/after Topic comparison, and the executive report.*
+| [`screenshots/`](screenshots/) | Screenshots of each step, organized by phase ([index](screenshots/README.md)) |
 
 ## Tools
 

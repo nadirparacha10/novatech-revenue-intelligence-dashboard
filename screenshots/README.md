@@ -48,6 +48,19 @@ Published dashboard: **NovaTech Revenue Intelligence Dashboard (Nadir)**. Each f
 | `06a_navigation_action_menu.png` | Navigation action: right-click a row in the at-risk table to see "Go to Sales Pipeline" |
 | `06b_navigation_action_lands_on_sales_pipeline.png` | Result of the navigation action: the Sales Pipeline sheet |
 
-## Coming next
+## 04_quick_chat_topic
 
-- `04_quick_chat_topic/`: baseline answers, Topic setup, and answers after the Topic
+| File | Shows |
+|---|---|
+| `01_baseline_q1_channel_conversion.png` | Baseline (no Topic): highest-converting channel |
+| `02_baseline_q2_deal_size_by_company_size.png` | Baseline: average deal size by company size (includes $0 Lost deals, unsure of units) |
+| `03_baseline_q3_resolution_critical_vs_low.png` | Baseline: resolution time, critical vs. low |
+| `04_topic_published_datasets.png` | Topic published with the 3 datasets |
+| `05_topic_custom_instructions.png` | Topic custom instructions (business glossary) |
+| `06_topic_relationships.png` | Topic relationships on `account_id` |
+| `07_after_topic_q1_channel_conversion.png` | After the Topic: Q1 uses the glossary definition |
+| `08_after_topic_q2_deal_size_by_company_size.png` | After the Topic: Q2 uses Won deals |
+| `09_after_topic_q3_resolution_critical_vs_low.png` | After Topic v2: Q3 counted whole days (regression) |
+| `10_qlog_q4_cross_dataset_top10_accounts.png` | Q log #4, cross-dataset: top 10 accounts by tickets with won revenue |
+| `11_qlog_q5_campaigns_spent_more_than_earned.png` | Q log #5: campaigns that spent more than they earned |
+| `12_after_topic_fix_q3_resolution_days.png` | After Topic v3 (definition fixed to `resolution_days`): Q3 matches the dashboard |
