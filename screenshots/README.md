@@ -34,8 +34,20 @@ Quick Chat answers used in the [verification log](../docs/verification_log.md).
 | `12_join2_config_crm.png` | Join diagram and Join 2: left join CRM on `account_id` |
 | `13_unified_spice_import.png` | Unified dataset in SPICE: 65,448 rows, 63 columns |
 
+## 03_dashboard
+
+Published dashboard: **NovaTech Revenue Intelligence Dashboard (Nadir)**. Each full-sheet image is stitched from scrolled screenshots, and the annotations (INSIGHT / ACTION text boxes) sit at the bottom of each sheet.
+
+| File | Shows |
+|---|---|
+| `01_marketing_funnel_full.png` | Marketing Funnel: 4 KPIs, 4 charts, 4 filter controls, 2 annotations |
+| `02_sales_pipeline_full.png` | Sales Pipeline: 4 KPIs, 4 charts, 3 filter controls, 1 annotation |
+| `03_customer_health_full.png` | Customer Health: 2 KPIs, 2 charts, the at-risk accounts table from the unified (joined) dataset, 2 filter controls, 2 annotations |
+| `04_click_to_filter_email_lead.png` | Filter action: one click on the Email / Lead bar filters every visual on the sheet (KPIs drop to 134 leads) |
+| `05_filter_control_priority_critical.png` | Filter control: priority = critical gives 50 tickets, and the filter also applies to the joined table |
+| `06a_navigation_action_menu.png` | Navigation action: right-click a row in the at-risk table to see "Go to Sales Pipeline" |
+| `06b_navigation_action_lands_on_sales_pipeline.png` | Result of the navigation action: the Sales Pipeline sheet |
+
 ## Coming next
 
-- `03_dashboard/`: each dashboard sheet, filters, click-to-filter, and navigation actions
 - `04_quick_chat_topic/`: baseline answers, Topic setup, and answers after the Topic
-- `05_annotations/`: annotated dashboard sheets
